@@ -21,14 +21,27 @@ class Elevator {
   Elevator() {
     //constructor
     position = new PVector(0,0); //using the origin as a reference
-    velocity = new PVector(0,0); //using the origin as a reference
+    velocity = new PVector(1,1); //using the origin as a reference
     acceleration = new PVector(1,1); //using the origin as a reference
+  }
+  
+  void resetElevator() {
+    //reset all values
+    position.x = 0; position.y = 0;
+    velocity.x = 1; velocity.y = 1;
+    acceleration.x = 1; acceleration.y = 1;
   }
   
   void updateElevator() {
     //sine wave that sorta works
-    theElevator.position.x = 10*sin(frameCount/500.0*theElevator.acceleration.y);
-    theElevator.acceleration.y = 0.005*(frameCount*frameCount);
+    position.x = 10*sin(velocity.x/5.0);
+    velocity.mult(acceleration.y);
+    acceleration.y = -0.05*(acceleration.x*acceleration.x)+5;
+    acceleration.x ++;
+    //what do i need you to do
+    // - velocity moves position
+    // - acceleration changes intensity of the velocity
+    
     
   }
   

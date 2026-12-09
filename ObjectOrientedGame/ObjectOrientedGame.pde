@@ -20,8 +20,9 @@ void draw() {
     theElevator.updateElevator();
   }
   
-  if(theElevator.acceleration.y == 0) {
+  if(theElevator.acceleration.y < 0) {
     theElevator.elevatorMoving = false;
+    theElevator.resetElevator();
   }
   
 }
