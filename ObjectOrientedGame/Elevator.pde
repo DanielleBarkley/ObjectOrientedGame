@@ -35,19 +35,25 @@ class Elevator {
   }
   
   void updateCarAnim() {
-    //position.x = 0; position.y = 0;
+    position.x = 0; position.y = 0;
     /*for(int i = 0; i < 120; i++){
       println("quick timer");
-    }
-      //velocity.x = 1; velocity.y = 1;
-      /*println("elevator move anim"); //it IS running
-      //velocity.x = (int(random(-2, 1))<--set direction//+(acceleration.y)*2); //give random direction between -1 and 1
+    }*/
+      velocity.x = 1; velocity.y = 1;
+      //println("elevator move anim"); //it IS running
+      
+      //method 2
+      // - makes everything slide
+      //velocity.x = (int(random(-2, 1))+(acceleration.y)*2); //give random direction between -1 and 1
       //velocity.y = (int(random(-2, 1)));
       
+      //method 1
+      // - makes everything shake violently
       //velocity.x = (int(random(-2, 1))*(acceleration.x)*0.5);
       //velocity.y = (int(random(-2, 1))*(acceleration.y)*0.5);
       
-      int xdec = (int(random(-1, 1)));
+      //method 2
+      /*int xdec = (int(random(-1, 1)));
       if(xdec == 1) {
         velocity.x = (int(random(-2, 1))+(acceleration.x)*2);
       } else {
@@ -58,14 +64,14 @@ class Elevator {
         velocity.y = (int(random(-2, 1))+(acceleration.y)*2);
       } else {
         velocity.y = (int(random(-2, 1))-(acceleration.y)*2);
-      }
+      }*/
       
       position.x = constrain(position.x, -10, 10); //constrain
       position.y = constrain(position.y, -10, 10); //constrain
       
-      acceleration.y = (((-0.0001*<--how long (0.001 best time)(acceleration.x*acceleration.x)+0.1))); //will eventually bring i back to 0, ending the loop
+      acceleration.y = (((-0.0001*(acceleration.x*acceleration.x)+0.1))); //will eventually bring i back to 0, ending the loop
       position.add(velocity); //update position
-      acceleration.x += 1;*/
+      acceleration.x += 1;
       
       //WE TRY AGAIN
       
