@@ -35,9 +35,9 @@ class Elevator {
   void updateElevator() {
     //sine wave that sorta works
     //shaking gets more intense and then slows to a stop (hopefully)
-    position.x = 10*sin(velocity.x/50.0);
+    position.x = 2*sin(velocity.x/50.0);
     velocity.add(acceleration);
-    acceleration.y = -0.0001*(acceleration.x*acceleration.x)+10;
+    acceleration.y = -0.0001*(acceleration.x*acceleration.x)+2;
     acceleration.x ++;
     //what do i need you to do
     // - velocity moves position
