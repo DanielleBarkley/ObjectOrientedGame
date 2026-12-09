@@ -25,10 +25,12 @@ void mousePressed() {
     } else { //odd
       w = 20; //odd, move 20px right
     }
-    if(mouseX < buttons[i-1].xpos+20+w && buttons[i-1].xpos-20+w < mouseX && mouseY < buttons[i-1].ypos+20+(h*20) && buttons[i-1].ypos-20+(h*20) < mouseY) {
+    if(mouseX < buttons[i-1].xpos+18+w && buttons[i-1].xpos-18+w < mouseX && mouseY < buttons[i-1].ypos+18+(h*20) && buttons[i-1].ypos-18+(h*20) < mouseY) {
       println("button clicked");
       if (buttons[i-1].clickedButton == false) {
         buttons[i-1].clickedButton = true;
+      } else {
+        buttons[i-1].clickedButton = false;
       }
       break;
     }
