@@ -30,20 +30,16 @@ void mousePressed() {
         buttons[i-1].clickedButton = true;
       }
       //elevator doors close
-      if (theElevator.doorsOpen == false) {
+      if (theElevator.doorsOpen == true) {
         //if theyre closed, set opening to true
+        theElevator.closing = true;
+      } else {
         theElevator.opening = true;
       }
       break;
     }
   }
   
-}
-
-void keyPressed() {
-  if(key == ' ') {
-    theElevator.elevatorMoving = true;
-  }
 }
 
 void draw() {
