@@ -13,13 +13,20 @@ class Elevator {
   PVector acceleration;
   //vectors for the elevator shaking/moving animation
   
-  boolean doorsOpen = false; //whether or not the elevator door is open
   int currentFloor; //current floor the elevator is on, as a number
+  
+  boolean elevatorMoving = false;
+  boolean doorsOpen = false; //whether or not the elevator door is open
   
   Elevator() {
     //constructor
     position = new PVector(0,0); //using the origin as a reference
   }
+  
+  void updateElevator() {
+    
+  }
+  
 
   void drawElevator() {
     rectMode(CORNERS);
