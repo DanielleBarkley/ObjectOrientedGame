@@ -34,13 +34,23 @@ class Elevator {
   
   void updateElevator() {
     //sine wave that sorta works
-    position.x = 10*sin(velocity.x/5.0);
-    velocity.mult(acceleration.y);
-    acceleration.y = -0.05*(acceleration.x*acceleration.x)+5;
+    //shaking gets more intense and then slows to a stop (hopefully)
+    position.x = 10*sin(velocity.x/50.0);
+    velocity.add(acceleration);
+    acceleration.y = -0.0001*(acceleration.x*acceleration.x)+10;
     acceleration.x ++;
     //what do i need you to do
     // - velocity moves position
     // - acceleration changes intensity of the velocity
+    //OKAY i just need to make it take longer and maybe less intense
+    
+    //currently trying to change the length without it disappearing
+    //i have no clue why its suddenly disappearing and returning?? youre supposed to ease back in
+    
+    //its not actually slowing back down it's just hitting acc.y == 0 and resetting
+    
+    //i give up
+    //sure you can just shake more intensely each time sure
     
     
   }
