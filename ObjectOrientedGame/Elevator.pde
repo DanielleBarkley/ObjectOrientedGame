@@ -21,9 +21,15 @@ class Elevator {
   Elevator() {
     //constructor
     position = new PVector(0,0); //using the origin as a reference
+    velocity = new PVector(0,0); //using the origin as a reference
+    acceleration = new PVector(1,1); //using the origin as a reference
   }
   
   void updateElevator() {
+    //we try a sine wave
+    // - velocity will be determined by the wave
+    // - position has velocity...added to it?
+    // - acceleration is multiplying the sin
     
   }
   
