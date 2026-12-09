@@ -14,17 +14,15 @@ class Elevator {
   //vectors for the elevator shaking/moving animation
   
   int currentFloor; //current floor the elevator is on, as a number
-  int rightDoorxPos = 280; //for sliding the doors
-  int leftDoorxPos = 120; //for sliding the doors
   
   boolean elevatorMoving = false;
   boolean doorsOpen = false; //whether or not the elevator door is open
   
   Elevator() {
     //constructor
-    position = new PVector(0, 0); //using the origin as a reference
-    velocity = new PVector(0, 0); //using the origin as a reference
-    acceleration = new PVector(1, 1); //using the origin as a reference
+    position = new PVector(0,0); //using the origin as a reference
+    velocity = new PVector(0,0); //using the origin as a reference
+    acceleration = new PVector(1,1); //using the origin as a reference
   }
   
   void updateElevator() {
@@ -32,14 +30,6 @@ class Elevator {
     // - velocity will be determined by the wave
     // - position has velocity...added to it?
     // - acceleration is multiplying the sin
-    
-  }
-  
-  void closeDoors() {
-    
-  }
-  
-  void openDoors() {
     
   }
   
@@ -76,10 +66,5 @@ class Elevator {
            position.x-80, position.y+420, //outer-left corner, overshoot
            position.x+480, position.y+420, //outer-right corner, overshoot
            position.x+360, position.y+340); //inner-right corner, no overshoot
-    fill(175); //grey doors
-      //right door
-      rect(rightDoorxPos, 80, rightDoorxPos+80, 340);
-      //left door
-      rect(leftDoorxPos, 80, rightDoorxPos-40, 340);
   }
 }
