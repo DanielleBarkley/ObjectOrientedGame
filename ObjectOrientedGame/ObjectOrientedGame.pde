@@ -17,7 +17,7 @@ void mousePressed() {
   //check with a loop whether or not it clicked one of the buttons, and which one
   int h = -1;
   int w;
-  for (int i = buttons.length-1; i > 0; i--) {
+  for (int i = buttons.length; i > 0; i--) {
     println("check loop running");
     if(i % 2 == 0) { //even
       h +=1; //go down one level
