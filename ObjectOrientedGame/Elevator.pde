@@ -14,11 +14,13 @@ class Elevator {
   //vectors for the elevator shaking/moving animation
   
   int currentFloor; //current floor the elevator is on, as a number
-  int rightDoorxPos = 280; //for sliding the doors
-  int leftDoorxPos = 120; //for sliding the doors
+  int rightDoorxPos = 280; //where right door's top-right anchor is when closed
+  int leftDoorxPos = 120; //where right door's top-left anchor is when closed
   
   boolean elevatorMoving = false;
   boolean doorsOpen = false; //whether or not the elevator door is open
+  boolean opening = false; //are they in the process of opening
+  boolean closing = false; //are they in the process of closing
   
   Elevator() {
     //constructor
@@ -35,13 +37,19 @@ class Elevator {
     
   }
   
-  void closeDoors() {
-    
+  void updateDoors() {
+    if (opening == true) { //we're opening the doors
+      //check both doors
+      if (rightDoorxPos == 360) {
+        //if the top-right anchor is fully extended
+        opening = false;
+      } else {
+        rightDoorxPos += 1;
+        leftDoorxPos -= 1;
+      }
+    }
   }
   
-  void openDoors() {
-    
-  }
   
 
   void drawElevator() {
