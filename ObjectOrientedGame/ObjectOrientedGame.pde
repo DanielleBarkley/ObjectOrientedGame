@@ -8,7 +8,7 @@ void setup() {
   
   //create/fill buttons array
   for (int i = buttons.length; i > 0; i--) {
-    buttons[i] = new Button(i); //create new button
+    buttons[i-1] = new Button(i); //create new button
     //give it the floor number of the current index so we hopefully end with twelve
   }
 }
@@ -26,7 +26,7 @@ void draw() {
   //add working ele code later
   
   //order of business first, draw the buttons
-  int h = buttons.length/2; //half of buttons = ypos
+  /*int h = buttons.length/2; //half of buttons = ypos
   int w; //use for xpos adjustments, +20px
   for (int i = buttons.length; i > 0; i--) {
     //if number == odd draw with y*i
@@ -40,8 +40,8 @@ void draw() {
     } else { //odd
       w = 20; //odd, move 20px right
     }
-    buttons[i].drawButton(buttons[i].xpos+w, buttons[i].ypos+h);
+    buttons[i].drawButton(buttons[i].xpos+w, buttons[i].ypos+(h*20));
     
-  }
+  }*/
   
 }

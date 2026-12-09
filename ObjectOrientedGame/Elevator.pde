@@ -47,6 +47,11 @@ class Elevator {
   void drawElevator() {
     rectMode(CORNERS);
     noStroke();
+    fill(150); //grey doors
+      //right door
+      rect(rightDoorxPos, 80, rightDoorxPos-80, 340);
+      //left door
+      rect(leftDoorxPos, 80, leftDoorxPos+80, 340);
     fill(178, 144, 110); //wood walls? beige :)
     //i gotta carve out the doorway from 120, 90 to 280, 340 (as per my drawring)
     // - upper pannel
@@ -76,10 +81,5 @@ class Elevator {
            position.x-80, position.y+420, //outer-left corner, overshoot
            position.x+480, position.y+420, //outer-right corner, overshoot
            position.x+360, position.y+340); //inner-right corner, no overshoot
-    fill(175); //grey doors
-      //right door
-      rect(rightDoorxPos, 80, rightDoorxPos+80, 340);
-      //left door
-      rect(leftDoorxPos, 80, rightDoorxPos-40, 340);
   }
 }
