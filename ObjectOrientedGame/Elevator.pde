@@ -44,14 +44,6 @@ class Elevator {
     // - acceleration changes intensity of the velocity
     //OKAY i just need to make it take longer and maybe less intense
     
-    //currently trying to change the length without it disappearing
-    //i have no clue why its suddenly disappearing and returning?? youre supposed to ease back in
-    
-    //its not actually slowing back down it's just hitting acc.y == 0 and resetting
-    
-    //i give up
-    //sure you can just shake more intensely each time sure
-    
     
   }
   
