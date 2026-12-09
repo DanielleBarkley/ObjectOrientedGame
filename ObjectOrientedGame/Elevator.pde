@@ -26,10 +26,9 @@ class Elevator {
   }
   
   void updateElevator() {
-    //we try a sine wave
-    // - velocity will be determined by the wave
-    // - position has velocity...added to it?
-    // - acceleration is multiplying the sin
+    //sine wave that sorta works
+    theElevator.position.x = 10*sin(frameCount/500.0*theElevator.acceleration.y);
+    theElevator.acceleration.y = 0.005*(frameCount*frameCount);
     
   }
   
