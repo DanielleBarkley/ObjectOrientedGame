@@ -13,6 +13,29 @@ void setup() {
   }
 }
 
+void mousePressed() {
+  //check with a loop whether or not it clicked one of the buttons, and which one
+  int h = -1;
+  int w;
+  for (int i = buttons.length-1; i > 0; i--) {
+    println("check loop running");
+    if(i % 2 == 0) { //even
+      h +=1; //go down one level
+      w = 0; //even, no adjust needed
+    } else { //odd
+      w = 20; //odd, move 20px right
+    }
+    if(mouseX < buttons[i-1].xpos+20+w && buttons[i-1].xpos-20+w < mouseX && mouseY < buttons[i-1].ypos+20+(h*20) && buttons[i-1].ypos-20+(h*20) < mouseY) {
+      println("button clicked");
+      if (buttons[i-1].clickedButton == false) {
+        buttons[i-1].clickedButton = true;
+      }
+      break;
+    }
+  }
+  
+}
+
 void keyPressed() {
   if(key == ' ') {
     theElevator.elevatorMoving = true;
@@ -26,22 +49,22 @@ void draw() {
   //add working ele code later
   
   //order of business first, draw the buttons
-  /*int h = buttons.length/2; //half of buttons = ypos
+  int h = -1; //half of buttons = ypos
   int w; //use for xpos adjustments, +20px
-  for (int i = buttons.length; i > 0; i--) {
+  for (int i = buttons.length; i != 0; i--) { //drawing top-left>bottom-right
     //if number == odd draw with y*i
     //if number == even draw with y*i and x+20 (if modulus == 0 its even)
     //how do i keep it the same if im on the same row?
     //maybe i just dont increment i if it's even?
     //would mean that it would only be 6 levels total
     if(i % 2 == 0) { //even
-      h++; //go down one level
+      h +=1; //go down one level
       w = 0; //even, no adjust needed
     } else { //odd
       w = 20; //odd, move 20px right
     }
-    buttons[i].drawButton(buttons[i].xpos+w, buttons[i].ypos+(h*20));
+    buttons[i-1].drawButton(buttons[i-1].xpos+w, buttons[i-1].ypos+(h*20));
     
-  }*/
+  }
   
 }

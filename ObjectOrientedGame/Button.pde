@@ -28,7 +28,7 @@ class Button {
       fill(200); //grey no light button
     }
     ellipseMode(CENTER);
-    ellipse(xpos, ypos, 20, 20);
+    ellipse(xpos, ypos, 18, 18);
   }
   
 }
