@@ -2,7 +2,8 @@ Elevator theElevator;
 Button[] buttons = new Button[12]; //array for elevator buttons
 int numberOfGoal; //the random floor the player needs to reach
 int newFloor; //to pass in when the currentFloor changes
-boolean endCondition = false;
+boolean endConditionMet = false; //whether or not the game end condition has been met
+//boolean gameStartState = true; //whether or not the game has just begun
 
 //notes
 // - whatever the goal floor is will be compared in the elevator for if it should display its default exterior or the goal exterior
@@ -59,7 +60,7 @@ void setup() {
     //give it the floor number of the current index so we hopefully end with twelve
   }
   
-  numberOfGoal = int(random(0, 12)); //deciding which is the goal floor
+  numberOfGoal = int(random(1, 12)); //deciding which is the goal floor
   println(numberOfGoal + ": goal floor");
   
 }
@@ -88,6 +89,7 @@ void mousePressed() {
         if (buttons[i-1].clickedButton == false) {
             buttons[i-1].clickedButton = true;
         }
+          //gameStartState = false;
           newFloor = i;  
           theElevator.closing = true;
           
@@ -97,7 +99,7 @@ void mousePressed() {
   }
   
   //if we're on the game end screen
-  if(endCondition && mouseX < 275 && 125 < mouseX && mouseY < 280 && 240 < mouseY) {
+  if(endConditionMet && mouseX < 275 && 125 < mouseX && mouseY < 280 && 240 < mouseY) {
     //if the restart button is on screen and the mouse is over it
     restartGame();
   }
@@ -151,7 +153,7 @@ void draw() {
     fill(0);
     rect(0, 0, 400, 400); //when moving, have a backdrop so player cant see the image
     theElevator.updateElevator();
-  } else { //opens the doors if the elevator has stopped moving
+  } else if (theElevator.elevatorMoving == false) { //opens the doors if the elevator has stopped moving
     if(theElevator.opening != true && theElevator.doorsOpen != true) { //if the doors arent already opening AND the doors arent already open
       theElevator.opening = true;
     }
@@ -162,7 +164,7 @@ void draw() {
   
   //check for game over
   if(numberOfGoal == theElevator.currentFloor) {
-    endCondition = true; //game has been won!!
+    endConditionMet = true; //game has been won!!
     if (theElevator.doorsOpen == true) {
       gameEnd();
     }
@@ -195,13 +197,14 @@ void gameEnd() {
   fill(0, 100); //black, 20 opacity
   rect(0, 0, 400, 400);
   imageMode(CORNERS);
-  image(restart_button, 125, 240, 275, 280);
+  image(restart_button, 140, 240, 260, 280);
   
 }
 void restartGame() {
-  endCondition = false; //game has no longer been won
+  endConditionMet = false; //game has no longer been won
+  //gameStartState = true; //game is being restarted
   theElevator = new Elevator(); //just for good measure
-  numberOfGoal = int(random(0, 12)); //deciding which is the goal floor
+  numberOfGoal = int(random(1, 12)); //deciding which is the goal floor
   println(numberOfGoal + ": goal floor");
   //reset buttons
     for (int i = buttons.length; i != 0; i--) {
