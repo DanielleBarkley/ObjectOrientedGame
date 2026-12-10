@@ -1,7 +1,8 @@
 Elevator theElevator;
 Button[] buttons = new Button[12]; //array for elevator buttons
-int numberOfFloor; //the random floor the player needs to reach
+int numberOfGoal; //the random floor the player needs to reach
 int newFloor; //to pass in when the currentFloor changes
+boolean endCondition = false;
 
 //notes
 // - whatever the goal floor is will be compared in the elevator for if it should display its default exterior or the goal exterior
@@ -45,7 +46,8 @@ void setup() {
     //give it the floor number of the current index so we hopefully end with twelve
   }
   
-  numberOfFloor = int(random(0, 12)); //deciding which is the goal floor
+  numberOfGoal = int(random(0, 12)); //deciding which is the goal floor
+  println(numberOfGoal + ": goal floor");
   
 }
 
@@ -115,6 +117,14 @@ void draw() {
   theElevator.drawElevator();
   theElevator.updateDoors(newFloor);
   
+  //check for game over
+  if(numberOfGoal == theElevator.currentFloor) {
+    endCondition = true; //game has been won!!
+    if (theElevator.doorsOpen == true) {
+      gameEnd();
+    }
+  }
+  
   //elevator moving? play the shake anim
   if (theElevator.elevatorMoving == true) {
     theElevator.updateElevator();
@@ -144,6 +154,10 @@ void draw() {
   }
 }
 
+void gameEnd() {
+  //wow something fancy to show it happened
+  exit(); //for testing end condition
+}
 void restartGame() {
   theElevator = new Elevator();
 }
