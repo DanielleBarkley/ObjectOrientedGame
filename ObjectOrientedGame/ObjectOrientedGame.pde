@@ -9,7 +9,6 @@ boolean endCondition = false;
 // - 
 
 //floors
-PImage office;
 PImage parking_lot_12;
 PImage space_11;
 PImage windows_field_10;
@@ -23,13 +22,17 @@ PImage ball_pit_3;
 PImage sky_2;
 PImage concert_1;
 
+//other assets
+PImage office;
+PImage restart_button;
+
 void setup() {
   size(400, 400);
   theElevator = new Elevator();
   imageMode(CENTER);
   
-  office = loadImage("office.jpg");
-  parking_lot_12 = loadImage("parking_garage_12.png");
+  //load floors
+  parking_lot_12 = loadImage("parking_lot_12.png");
   space_11 = loadImage("space_11.png");
   windows_field_10 = loadImage("windows_field_10.png");
   apartment_9 = loadImage("apartment_9.jpg");
@@ -41,6 +44,10 @@ void setup() {
   ball_pit_3 = loadImage("ball_pit_3.jpg");
   sky_2 = loadImage("sky_2.png");
   concert_1 = loadImage("concert_1.jpg");
+  
+  //load other assets
+  office = loadImage("office.jpg");
+  restart_button = loadImage("restart button.jpg");
   
   //create/fill buttons array
   for (int i = buttons.length; i > 0; i--) {
@@ -85,10 +92,18 @@ void mousePressed() {
     }
   }
   
+  //if we're on the game end screen
+  if(endCondition && mouseX < 275 && 125 < mouseX && mouseY < 280 && 240 < mouseY) {
+    //if the restart button is on screen and the mouse is over it
+    restartGame();
+  }
+  
 }
 
 void draw() {
   background(0);
+  
+  imageMode(CENTER);
   
   if (theElevator.currentFloor == numberOfGoal) {
     image(office, 200, 200);
@@ -161,7 +176,16 @@ void draw() {
 void gameEnd() {
   //wow something fancy to show it happened
   //i want to have this display an end screen with the option to restart
+  rectMode(CORNERS);
+  fill(0, 100); //black, 20 opacity
+  rect(0, 0, 400, 400);
+  imageMode(CORNERS);
+  image(restart_button, 125, 240, 275, 280);
+  
 }
 void restartGame() {
+  endCondition = false;
   theElevator = new Elevator();
+  numberOfGoal = int(random(0, 12)); //deciding which is the goal floor
+  println(numberOfGoal + ": goal floor");
 }
