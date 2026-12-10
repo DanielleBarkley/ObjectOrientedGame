@@ -25,6 +25,8 @@ PImage concert_1;
 //other assets
 PImage office;
 PImage restart_button;
+PImage office_above_indicator;
+PImage office_below_indicator;
 
 void setup() {
   size(400, 400);
@@ -48,6 +50,8 @@ void setup() {
   //load other assets
   office = loadImage("office.jpg");
   restart_button = loadImage("restart button.jpg");
+  office_above_indicator = loadImage("office_above_indicator.jpg");
+  office_below_indicator = loadImage("office_below_indicator.jpg");
   
   //create/fill buttons array
   for (int i = buttons.length; i > 0; i--) {
@@ -133,6 +137,26 @@ void draw() {
     image(concert_1, 200, 200);
   }
   
+  //give player/user the indicator if they werent correct
+  if(theElevator.currentFloor < numberOfGoal) {
+    imageMode(CORNERS);
+    image(office_above_indicator, 220, 220, 260, 260);
+  } else if (theElevator.currentFloor > numberOfGoal) {
+    imageMode(CORNERS);
+    image(office_below_indicator, 220, 220, 260, 260);
+  }
+  
+  //elevator moving? play the shake anim
+  if (theElevator.elevatorMoving == true) {
+    fill(0);
+    rect(0, 0, 400, 400); //when moving, have a backdrop so player cant see the image
+    theElevator.updateElevator();
+  } else { //opens the doors if the elevator has stopped moving
+    if(theElevator.opening != true && theElevator.doorsOpen != true) { //if the doors arent already opening AND the doors arent already open
+      theElevator.opening = true;
+    }
+  }
+  
   theElevator.drawElevator();
   theElevator.updateDoors(newFloor);
   
@@ -141,15 +165,6 @@ void draw() {
     endCondition = true; //game has been won!!
     if (theElevator.doorsOpen == true) {
       gameEnd();
-    }
-  }
-  
-  //elevator moving? play the shake anim
-  if (theElevator.elevatorMoving == true) {
-    theElevator.updateElevator();
-  } else { //opens the doors if the elevator has stopped moving
-    if(theElevator.opening != true && theElevator.doorsOpen != true) { //if the doors arent already opening AND the doors arent already open
-      theElevator.opening = true;
     }
   }
   
@@ -184,8 +199,12 @@ void gameEnd() {
   
 }
 void restartGame() {
-  endCondition = false;
-  theElevator = new Elevator();
+  endCondition = false; //game has no longer been won
+  theElevator = new Elevator(); //just for good measure
   numberOfGoal = int(random(0, 12)); //deciding which is the goal floor
   println(numberOfGoal + ": goal floor");
+  //reset buttons
+    for (int i = buttons.length; i != 0; i--) {
+      buttons[i-1].clickedButton = false; //so the buttons arent lit up anymore
+    }
 }
