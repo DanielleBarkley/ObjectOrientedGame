@@ -69,8 +69,8 @@ void mousePressed() {
       if (theElevator.elevatorMoving == false) {
         if (buttons[i-1].clickedButton == false) {
             buttons[i-1].clickedButton = true;
-            newFloor = i;
         }
+          newFloor = i;  
           theElevator.closing = true;
           
       }
@@ -85,38 +85,27 @@ void draw() {
   
   if(theElevator.currentFloor == 12) {
     image(parking_lot_12, 200, 200);
-  }
-  if(theElevator.currentFloor == 11) {
+  } else if(theElevator.currentFloor == 11) {
     image(space_11, 200, 200);
-  }
-  if(theElevator.currentFloor == 10) {
+  } else if(theElevator.currentFloor == 10) {
     image(windows_field_10, 200, 200);
-  }
-  if(theElevator.currentFloor == 9) {
+  } else if(theElevator.currentFloor == 9) {
     image(apartment_9, 200, 200);
-  }
-  if(theElevator.currentFloor == 8) {
+  } else if(theElevator.currentFloor == 8) {
     image(forest_8, 200, 200);
-  }
-  if(theElevator.currentFloor == 7) {
+  } else if(theElevator.currentFloor == 7) {
     image(sea_7, 200, 200);
-  }
-  if(theElevator.currentFloor == 6) {
+  } else if(theElevator.currentFloor == 6) {
     image(library_6, 200, 200);
-  }
-  if(theElevator.currentFloor == 5) {
+  } else if(theElevator.currentFloor == 5) {
     image(kitchen_5, 200, 200);
-  }
-  if(theElevator.currentFloor == 4) {
+  } else if(theElevator.currentFloor == 4) {
     image(hotel_4, 200, 200);
-  }
-  if(theElevator.currentFloor == 3) {
+  } else if(theElevator.currentFloor == 3) {
     image(ball_pit_3, 200, 200);
-  }
-  if(theElevator.currentFloor == 2) {
+  } else if(theElevator.currentFloor == 2) {
     image(sky_2, 200, 200);
-  }
-  if(theElevator.currentFloor == 1) {
+  } else if(theElevator.currentFloor == 1) {
     image(concert_1, 200, 200);
   }
   
