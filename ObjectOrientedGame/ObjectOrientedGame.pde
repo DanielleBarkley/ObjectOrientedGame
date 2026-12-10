@@ -44,6 +44,9 @@ void setup() {
     buttons[i-1] = new Button(i); //create new button
     //give it the floor number of the current index so we hopefully end with twelve
   }
+  
+  numberOfFloor = int(random(0, 12)); //deciding which is the goal floor
+  
 }
 
 void keyPressed() {
