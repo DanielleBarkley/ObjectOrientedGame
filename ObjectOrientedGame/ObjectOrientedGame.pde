@@ -1,7 +1,9 @@
 Elevator theElevator;
 Button[] buttons = new Button[12]; //array for elevator buttons
+Visitor aVisitor;
 int numberOfGoal; //the random floor the player needs to reach
 int newFloor; //to pass in when the currentFloor changes
+boolean hasVisitor = false; //if theres already a visitor in the ele or not
 boolean endConditionMet = false; //whether or not the game end condition has been met
 //boolean gameStartState = true; //whether or not the game has just begun
 
@@ -38,7 +40,7 @@ void setup() {
   parking_lot_12 = loadImage("parking_lot_12.png");
   space_11 = loadImage("space_11.png");
   windows_field_10 = loadImage("windows_field_10.png");
-  apartment_9 = loadImage("apartment_9.jpg");
+  apartment_9 = loadImage("apartment_9.jpg"); apartment_9.resize(300, 400);
   forest_8 = loadImage("forest_8.jpg");
   sea_7 = loadImage("sea_7.jpg");
   library_6 = loadImage("library_6.png");
@@ -46,7 +48,7 @@ void setup() {
   hotel_4 = loadImage("hotel_4.jpg");
   ball_pit_3 = loadImage("ball_pit_3.jpg");
   sky_2 = loadImage("sky_2.png");
-  concert_1 = loadImage("concert_1.jpg");
+  concert_1 = loadImage("concert_1.jpg"); //concert_1.resize(400, 300);
   
   //load other assets
   office = loadImage("office.jpg");
@@ -90,8 +92,13 @@ void mousePressed() {
             buttons[i-1].clickedButton = true;
         }
           //gameStartState = false;
-          newFloor = i;  
-          theElevator.closing = true;
+          newFloor = i; 
+          if (hasVisitor == false || aVisitor.visitorMoving == false) { //no need to wait for the visitor to get in
+            theElevator.closing = true;
+          } else { //visitor is moving, tell draw function
+            
+          }
+          //each time we visit a new floor, a chance to get a visitor is rolled
           
       }
       break; //breaks for-loop, no longer checking all the button pos to compare (cause we found the button we clicked)
@@ -139,6 +146,12 @@ void draw() {
     image(concert_1, 200, 200);
   }
   
+  //visitor is behind/outside the ele
+  if(aVisitor.layer == 0) {
+    aVisitor.updateVisitor();
+    aVisitor.drawVisitor();
+  }
+  
   //give player/user the indicator if they werent correct
   if(theElevator.currentFloor < numberOfGoal) {
     imageMode(CORNERS);
@@ -161,6 +174,12 @@ void draw() {
   
   theElevator.drawElevator();
   theElevator.updateDoors(newFloor);
+  
+  //visitor is infront/inside the ele
+  if(aVisitor.layer == 1) {
+    aVisitor.updateVisitor();
+    aVisitor.drawVisitor();
+  }
   
   //check for game over
   if(numberOfGoal == theElevator.currentFloor) {
