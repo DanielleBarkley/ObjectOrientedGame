@@ -63,10 +63,11 @@ class Elevator {
       
     } else if (closing == true) { //we're closing the doors
       //check both doors
-      if (rightDoorxPos == 280) {
+      if (rightDoorxPos == 280) { //every time we run this (after the doors start closed) we want it to move
         //if the top-right anchor is fully extended
         closing = false;
         doorsOpen = false; // the doors are closed
+        elevatorMoving = true; //closed, we can move!
       } else {
         rightDoorxPos -= 1;
         leftDoorxPos += 1;
@@ -74,7 +75,10 @@ class Elevator {
     }
   }
   
-  
+  void goToFloor(int inputFloor) {
+    currentFloor = inputFloor; //set current floor to the one on the pressed button
+    elevatorMoving = true; //start moving the elevator
+  }
 
   void drawElevator() {
     rectMode(CORNERS);
