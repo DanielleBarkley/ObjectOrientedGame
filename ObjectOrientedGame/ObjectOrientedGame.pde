@@ -5,6 +5,7 @@ int numberOfGoal; //the random floor the player needs to reach
 int newFloor; //to pass in when the currentFloor changes
 boolean hasVisitor = false; //if theres already a visitor in the ele or not
 boolean endConditionMet = false; //whether or not the game end condition has been met 
+boolean gameStartState = true;
 
 //floors
 PImage parking_lot_12;
@@ -25,6 +26,7 @@ PImage office;
 PImage restart_button;
 PImage office_above_indicator;
 PImage office_below_indicator;
+PImage game_start_dialogue;
 
 void setup() {
   size(400, 400);
@@ -50,6 +52,7 @@ void setup() {
   restart_button = loadImage("restart button.jpg");
   office_above_indicator = loadImage("office_above_indicator.jpg");
   office_below_indicator = loadImage("office_below_indicator.jpg");
+  game_start_dialogue = loadImage("game_start_dialogue.jpg");
   
   //create/fill buttons array
   for (int i = buttons.length; i > 0; i--) {
@@ -62,13 +65,12 @@ void setup() {
   
 }
 
-void keyPressed() {
-  if(key == ' ') {
-    theElevator.elevatorMoving = true;
-  }
-}
-
 void mousePressed() {
+  //check if we're in game start state
+  if (gameStartState) {
+    gameStartState = false;
+  }
+  
   //check with a loop whether or not it clicked one of the buttons, and which one
   int h = -1;
   int w;
@@ -86,7 +88,7 @@ void mousePressed() {
         if (buttons[i-1].clickedButton == false) {
             buttons[i-1].clickedButton = true;
         }
-          //gameStartState = false;
+          gameStartState = false; //game has started
           newFloor = i; 
           if (hasVisitor == false || aVisitor.visitorMoving == false) { //no need to wait for the visitor to get in
             theElevator.closing = true;
@@ -208,6 +210,14 @@ void draw() {
       println("we've got a visitor!");
     }
   }
+  
+  //if we're just starting the game
+  if(gameStartState) {
+    rectMode(CORNERS);
+    fill(0, 50);
+    imageMode(CORNERS);
+    image(game_start_dialogue, 0, 280, 400, 400);
+  }
 }
 
 void gameEnd() {
@@ -222,6 +232,7 @@ void gameEnd() {
 }
 void restartGame() {
   endConditionMet = false; //game has no longer been won
+  gameStartState = true;
   aVisitor = null;
   theElevator = new Elevator(); //just for good measure
   numberOfGoal = int(random(1, 12)); //deciding which is the goal floor
