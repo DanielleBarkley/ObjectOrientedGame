@@ -9,6 +9,7 @@ boolean endCondition = false;
 // - 
 
 //floors
+PImage office;
 PImage parking_lot_12;
 PImage space_11;
 PImage windows_field_10;
@@ -27,6 +28,7 @@ void setup() {
   theElevator = new Elevator();
   imageMode(CENTER);
   
+  office = loadImage("office.jpg");
   parking_lot_12 = loadImage("parking_garage_12.png");
   space_11 = loadImage("space_11.png");
   windows_field_10 = loadImage("windows_field_10.png");
@@ -88,7 +90,9 @@ void mousePressed() {
 void draw() {
   background(0);
   
-  if(theElevator.currentFloor == 12) {
+  if (theElevator.currentFloor == numberOfGoal) {
+    image(office, 200, 200);
+  } else if(theElevator.currentFloor == 12) {
     image(parking_lot_12, 200, 200);
   } else if(theElevator.currentFloor == 11) {
     image(space_11, 200, 200);
@@ -156,7 +160,7 @@ void draw() {
 
 void gameEnd() {
   //wow something fancy to show it happened
-  exit(); //for testing end condition
+  //i want to have this display an end screen with the option to restart
 }
 void restartGame() {
   theElevator = new Elevator();
