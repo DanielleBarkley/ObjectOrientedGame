@@ -49,7 +49,7 @@ class Elevator {
     //OKAY i just need to make it take longer and maybe less intense
   }
   
-  void updateDoors() {
+  void updateDoors(int newFloor) {
     if (opening == true) { //we're opening the doors
       //check both doors
       if (rightDoorxPos == 360) {
@@ -67,7 +67,9 @@ class Elevator {
         //if the top-right anchor is fully extended
         closing = false;
         doorsOpen = false; // the doors are closed
+        //here is where we'd actually switch the number
         elevatorMoving = true; //closed, we can move!
+        goToFloor(newFloor); //NOW we can change the currentFloor
       } else {
         rightDoorxPos -= 1;
         leftDoorxPos += 1;
@@ -76,6 +78,7 @@ class Elevator {
   }
   
   void goToFloor(int inputFloor) {
+    //i need you to only switch the image AFTER the ele doors have closed
     currentFloor = inputFloor; //set current floor to the one on the pressed button
     elevatorMoving = true; //start moving the elevator
   }

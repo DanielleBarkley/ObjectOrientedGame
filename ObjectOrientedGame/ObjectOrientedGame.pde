@@ -1,14 +1,43 @@
 Elevator theElevator;
 Button[] buttons = new Button[12]; //array for elevator buttons
 int numberOfFloor; //the random floor the player needs to reach
+int newFloor; //to pass in when the currentFloor changes
 
 //notes
 // - whatever the goal floor is will be compared in the elevator for if it should display its default exterior or the goal exterior
 // - 
 
+//floors
+PImage parking_lot_12;
+PImage space_11;
+PImage windows_field_10;
+PImage apartment_9;
+PImage forest_8;
+PImage sea_7;
+PImage library_6;
+PImage kitchen_5;
+PImage hotel_4;
+PImage ball_pit_3;
+PImage sky_2;
+PImage concert_1;
+
 void setup() {
   size(400, 400);
   theElevator = new Elevator();
+  imageMode(CENTER);
+  
+  parking_lot_12 = loadImage("parking_garage_12.png");
+  space_11 = loadImage("space_11.png");
+  windows_field_10 = loadImage("windows_field_10.png");
+  apartment_9 = loadImage("apartment_9.jpg");
+  forest_8 = loadImage("forest_8.jpg");
+  sea_7 = loadImage("sea_7.jpg");
+  library_6 = loadImage("library_6.png");
+  kitchen_5 = loadImage("kitchen_5.jpg");
+  hotel_4 = loadImage("hotel_4.jpg");
+  ball_pit_3 = loadImage("ball_pit_3.jpg");
+  sky_2 = loadImage("sky_2.png");
+  concert_1 = loadImage("concert_1.jpg");
   
   //create/fill buttons array
   for (int i = buttons.length; i > 0; i--) {
@@ -36,12 +65,14 @@ void mousePressed() {
     }
     if(mouseX < buttons[i-1].xpos+18+w && buttons[i-1].xpos-18+w < mouseX && mouseY < buttons[i-1].ypos+18+(h*20) && buttons[i-1].ypos-18+(h*20) < mouseY) {
       //now button lights up (cause we found the button we clicked)
-      //check if elevator is already moving? if so then no click
+      //check if elevator is already moving? can only click if not
       if (theElevator.elevatorMoving == false) {
         if (buttons[i-1].clickedButton == false) {
             buttons[i-1].clickedButton = true;
+            newFloor = i;
         }
           theElevator.closing = true;
+          
       }
       break; //breaks for-loop, no longer checking all the button pos to compare (cause we found the button we clicked)
     }
@@ -51,8 +82,46 @@ void mousePressed() {
 
 void draw() {
   background(0);
+  
+  if(theElevator.currentFloor == 12) {
+    image(parking_lot_12, 200, 200);
+  }
+  if(theElevator.currentFloor == 11) {
+    image(space_11, 200, 200);
+  }
+  if(theElevator.currentFloor == 10) {
+    image(windows_field_10, 200, 200);
+  }
+  if(theElevator.currentFloor == 9) {
+    image(apartment_9, 200, 200);
+  }
+  if(theElevator.currentFloor == 8) {
+    image(forest_8, 200, 200);
+  }
+  if(theElevator.currentFloor == 7) {
+    image(sea_7, 200, 200);
+  }
+  if(theElevator.currentFloor == 6) {
+    image(library_6, 200, 200);
+  }
+  if(theElevator.currentFloor == 5) {
+    image(kitchen_5, 200, 200);
+  }
+  if(theElevator.currentFloor == 4) {
+    image(hotel_4, 200, 200);
+  }
+  if(theElevator.currentFloor == 3) {
+    image(ball_pit_3, 200, 200);
+  }
+  if(theElevator.currentFloor == 2) {
+    image(sky_2, 200, 200);
+  }
+  if(theElevator.currentFloor == 1) {
+    image(concert_1, 200, 200);
+  }
+  
   theElevator.drawElevator();
-  theElevator.updateDoors();
+  theElevator.updateDoors(newFloor);
   
   //elevator moving? play the shake anim
   if (theElevator.elevatorMoving == true) {
