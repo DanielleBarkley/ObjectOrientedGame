@@ -202,8 +202,8 @@ void draw() {
     theElevator.elevatorMoving = false;
     theElevator.resetElevator();
     //ALSO means that we're at a new floor, so I can roll for visitor chance in here
-    int chance = int(random(1, 1)); //lets just say 1/10 chance
-    if (chance == 1 && aVisitor == null) {
+    int chance = int(random(1, 10)); //lets just say 1/10 chance
+    if (chance == 1 && aVisitor == null && theElevator.currentFloor != 11) {
       aVisitor = new Visitor();
       println("we've got a visitor!");
     }
