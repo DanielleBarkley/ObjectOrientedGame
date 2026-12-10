@@ -4,12 +4,7 @@ Visitor aVisitor;
 int numberOfGoal; //the random floor the player needs to reach
 int newFloor; //to pass in when the currentFloor changes
 boolean hasVisitor = false; //if theres already a visitor in the ele or not
-boolean endConditionMet = false; //whether or not the game end condition has been met
-//boolean gameStartState = true; //whether or not the game has just begun
-
-//notes
-// - whatever the goal floor is will be compared in the elevator for if it should display its default exterior or the goal exterior
-// - 
+boolean endConditionMet = false; //whether or not the game end condition has been met 
 
 //floors
 PImage parking_lot_12;
@@ -207,8 +202,9 @@ void draw() {
     theElevator.elevatorMoving = false;
     theElevator.resetElevator();
     //ALSO means that we're at a new floor, so I can roll for visitor chance in here
-    int chance = int(random(1, 10)); //lets just say 1/10 chance
-    if (chance == 1) {
+    int chance = int(random(1, 1)); //lets just say 1/10 chance
+    if (chance == 1 && aVisitor == null) {
+      aVisitor = new Visitor();
       println("we've got a visitor!");
     }
   }
@@ -226,7 +222,7 @@ void gameEnd() {
 }
 void restartGame() {
   endConditionMet = false; //game has no longer been won
-  //gameStartState = true; //game is being restarted
+  aVisitor = null;
   theElevator = new Elevator(); //just for good measure
   numberOfGoal = int(random(1, 12)); //deciding which is the goal floor
   println(numberOfGoal + ": goal floor");
