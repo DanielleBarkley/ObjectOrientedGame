@@ -147,7 +147,7 @@ void draw() {
   }
   
   //visitor is behind/outside the ele
-  if(aVisitor.layer == 0) {
+  if(aVisitor != null && aVisitor.layer == 0) {
     aVisitor.updateVisitor();
     aVisitor.drawVisitor();
   }
@@ -176,7 +176,7 @@ void draw() {
   theElevator.updateDoors(newFloor);
   
   //visitor is infront/inside the ele
-  if(aVisitor.layer == 1) {
+  if(aVisitor != null && aVisitor.layer == 1) {
     aVisitor.updateVisitor();
     aVisitor.drawVisitor();
   }
@@ -206,6 +206,11 @@ void draw() {
   if(theElevator.acceleration.y < 0) {
     theElevator.elevatorMoving = false;
     theElevator.resetElevator();
+    //ALSO means that we're at a new floor, so I can roll for visitor chance in here
+    int chance = int(random(1, 10)); //lets just say 1/10 chance
+    if (chance == 1) {
+      println("we've got a visitor!");
+    }
   }
 }
 
