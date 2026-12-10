@@ -48,6 +48,9 @@ void draw() {
   theElevator.updateDoors();
   
   //add working ele code later
+  if (theElevator.elevatorMoving == true) {
+    theElevator.updateElevator();
+  }
   
   //order of business first, draw the buttons
   int h = -1; //half of buttons = ypos
@@ -60,5 +63,8 @@ void draw() {
       w = 20; //odd, move 20px right
     }
     buttons[i-1].drawButton(buttons[i-1].xpos+w, buttons[i-1].ypos+(h*20));
+  if(theElevator.acceleration.y < 0) {
+    theElevator.elevatorMoving = false;
+    theElevator.resetElevator();
   }
 }

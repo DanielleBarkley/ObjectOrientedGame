@@ -24,16 +24,30 @@ class Elevator {
   
   Elevator() {
     //constructor
-    position = new PVector(0, 0); //using the origin as a reference
-    velocity = new PVector(0, 0); //using the origin as a reference
-    acceleration = new PVector(1, 1); //using the origin as a reference
+    position = new PVector(0,0); //using the origin as a reference
+    velocity = new PVector(1,1); //using the origin as a reference
+    acceleration = new PVector(1,1); //using the origin as a reference
+  }
+  
+  void resetElevator() {
+    //reset all values
+    position.x = 0; position.y = 0;
+    velocity.x = 1; velocity.y = 1;
+    acceleration.x = 1; acceleration.y = 1;
   }
   
   void updateElevator() {
-    //we try a sine wave
-    // - velocity will be determined by the wave
-    // - position has velocity...added to it?
-    // - acceleration is multiplying the sin
+    //sine wave that sorta works
+    //shaking gets more intense and then slows to a stop (hopefully)
+    position.x = 2*sin(velocity.x/50.0);
+    velocity.add(acceleration);
+    acceleration.y = -0.0001*(acceleration.x*acceleration.x)+2;
+    acceleration.x ++;
+    //what do i need you to do
+    // - velocity moves position
+    // - acceleration changes intensity of the velocity
+    //OKAY i just need to make it take longer and maybe less intense
+    
     
   }
   
