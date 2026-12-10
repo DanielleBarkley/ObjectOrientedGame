@@ -47,8 +47,6 @@ class Elevator {
     // - velocity moves position
     // - acceleration changes intensity of the velocity
     //OKAY i just need to make it take longer and maybe less intense
-    
-    
   }
   
   void updateDoors() {

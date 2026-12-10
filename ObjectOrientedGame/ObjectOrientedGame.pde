@@ -13,6 +13,12 @@ void setup() {
   }
 }
 
+void keyPressed() {
+  if(key == ' ') {
+    theElevator.elevatorMoving = true;
+  }
+}
+
 void mousePressed() {
   //check with a loop whether or not it clicked one of the buttons, and which one
   int h = -1;
@@ -47,7 +53,6 @@ void draw() {
   theElevator.drawElevator();
   theElevator.updateDoors();
   
-  //add working ele code later
   if (theElevator.elevatorMoving == true) {
     theElevator.updateElevator();
   }
@@ -63,6 +68,9 @@ void draw() {
       w = 20; //odd, move 20px right
     }
     buttons[i-1].drawButton(buttons[i-1].xpos+w, buttons[i-1].ypos+(h*20));
+  }
+  
+  //stops elevator from speeding up again after slowing to a stop
   if(theElevator.acceleration.y < 0) {
     theElevator.elevatorMoving = false;
     theElevator.resetElevator();
